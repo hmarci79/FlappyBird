@@ -14,7 +14,8 @@
             <Button Content="Ködös" x:Name="btn_kod" Height="50" Width="150" Canvas.Left="175" Canvas.Top="-25"/>
         </Canvas>
         <Canvas x:Name="cnv_normal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden">
-            <Button x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100"/>
+            <Image Source="/bg.jpg" Stretch="Uniform" x:Name="bg" Height="500" Width="850" Canvas.Left="-425" Canvas.Top="-225"/>
+            <Image Source="/madar.png" Stretch="Uniform" x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100"/>
         </Canvas>
     </Grid>
 </Window>

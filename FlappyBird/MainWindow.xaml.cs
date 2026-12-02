@@ -43,28 +43,47 @@ namespace FlappyBird
         {
             double y = Canvas.GetTop(bird);
             double szorzo = 1;
-            if (!space)
+            if (y < 160 && y > -220)
             {
-                if (speed < 0)
+                if (!space)
                 {
-                    Canvas.SetTop(bird, y - ((speed * szorzo) * (speed * szorzo)));
-                    speed += 0.5;
+                    if (speed < 0)
+                    {
+                        Canvas.SetTop(bird, y - ((speed * szorzo) * (speed * szorzo)));
+                        speed += 0.5;
+                    }
+                    else
+                    {
+                        Canvas.SetTop(bird, y + ((speed * szorzo) * (speed * szorzo)));
+                        speed += 0.3;
+                    }
                 }
                 else
                 {
-                    Canvas.SetTop(bird, y + ((speed * szorzo) * (speed * szorzo)));
-                    speed += 0.3;
+                    timer.Stop();
+                    JumpReset();
                 }
             }
             else
             {
                 timer.Stop();
-                JumpReset();
+                GameOver(y);
             }
+        }
+
+        private void CsoCsinalo()
+        {
+            int y = new Random().Next(-180, 150);
+            Image cso1 = new Image();
+            cso1.Height = 400;
+            cso1.Width = 75;
+            Canvas.SetTop(cso1, y);
+            Canvas.SetLeft(cso1, 0);
         }
 
         private void JumpReset()
         {
+            CsoCsinalo();      
             speed = -4.5;
             space = false;
             timer.Start();
@@ -81,6 +100,17 @@ namespace FlappyBird
             {
                 space = true;
             }
+        }
+
+        private void GameOver(double y)
+        {
+            timer.Stop();
+            Canvas.SetTop(bird, y);
+            Thread.Sleep(1000);
+            speed = -4.5;
+            Canvas.SetTop(bird, -100);
+            cnv_normal.Visibility = Visibility.Hidden;
+            cnv_menu.Visibility = Visibility.Visible;
         }
     }
 }

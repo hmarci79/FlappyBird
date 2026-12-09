@@ -20,8 +20,10 @@ namespace FlappyBird
     public partial class MainWindow : Window
     {
         private DispatcherTimer timer;
+        private DispatcherTimer csoTimer;
         private bool space = false;
         private double speed = -4.5;
+        private int csoTick = 101;
 
         public MainWindow()
         {
@@ -29,14 +31,19 @@ namespace FlappyBird
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromMilliseconds(20);
             timer.Tick += Timer_Tick;
+            csoTimer = new DispatcherTimer();
+            csoTimer.Interval = TimeSpan.FromMilliseconds(20);
+            csoTimer.Tick += CsoTimer_Tick;
         }
 
         private void Normal()
         {
             cnv_menu.Visibility = Visibility.Hidden;
             cnv_normal.Visibility = Visibility.Visible;
-            cnv_normal.Focus();
+            cnv_cso.Visibility = Visibility.Visible;
+            cnv_cso.Focus();
             timer.Start();
+            csoTimer.Start();
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -71,19 +78,49 @@ namespace FlappyBird
             }
         }
 
+        private void CsoTimer_Tick(object sender, EventArgs e)
+        {
+            if (csoTick >= 100)
+            {
+                CsoCsinalo();
+                csoTick = 0;
+
+            }
+            else
+            {
+                csoTick++;
+                foreach (var item in cnv_cso.Children)
+                {
+                    double x = Canvas.GetLeft((UIElement)item);
+                    Canvas.SetLeft((UIElement)item, x - 5);
+                    if (x <= -150)
+                    {
+                        cnv_cso.Children.Remove((UIElement)item);
+                    }
+                }
+            }
+        }
+
         private void CsoCsinalo()
         {
-            int y = new Random().Next(-180, 150);
-            Image cso1 = new Image();
+            int y = new Random().Next(-100, 180);
+            Rectangle cso1 = new Rectangle();
+            cso1.Fill = new ImageBrush()
+            {
+                ImageSource = new BitmapImage(
+                    new Uri(@"C:\Users\HecksMárton\source\repos\FlappyBird\FlappyBird\cso.png")
+                    ),
+                Stretch = Stretch.Fill
+            };
             cso1.Height = 400;
             cso1.Width = 75;
             Canvas.SetTop(cso1, y);
-            Canvas.SetLeft(cso1, 0);
+            Canvas.SetLeft(cso1, 450);
+            cnv_cso.Children.Add(cso1);
         }
 
         private void JumpReset()
         {
-            CsoCsinalo();      
             speed = -4.5;
             space = false;
             timer.Start();
@@ -105,11 +142,13 @@ namespace FlappyBird
         private void GameOver(double y)
         {
             timer.Stop();
+            csoTimer.Stop();
             Canvas.SetTop(bird, y);
             Thread.Sleep(1000);
             speed = -4.5;
             Canvas.SetTop(bird, -100);
             cnv_normal.Visibility = Visibility.Hidden;
+            cnv_cso.Visibility = Visibility.Hidden;
             cnv_menu.Visibility = Visibility.Visible;
         }
     }

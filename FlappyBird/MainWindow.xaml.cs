@@ -101,6 +101,14 @@ namespace FlappyBird
                         Canvas.SetLeft(item.Key, x - 5);
                         Canvas.SetLeft(item.Value, x - 5);
                     }
+                    Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width, bird.Height);
+                    Rect cso1Rect = new Rect(Canvas.GetLeft(item.Key), Canvas.GetTop(item.Key), item.Key.Width, item.Key.Height);
+                    Rect cso2Rect = new Rect(Canvas.GetLeft(item.Value), Canvas.GetTop(item.Value), item.Value.Width, item.Value.Height);
+                    
+                    if (birdRect.IntersectsWith(cso1Rect) || birdRect.IntersectsWith(cso2Rect))
+                    {
+                        GameOver(Canvas.GetTop(bird));
+                    }
                 }
             }
         }
@@ -132,7 +140,7 @@ namespace FlappyBird
             cso2.Height = 400;
             cso2.Width = 75;
             cso2.LayoutTransform = new RotateTransform(180);
-            Canvas.SetTop(cso2, y-500);
+            Canvas.SetTop(cso2, y-550);
             Canvas.SetLeft(cso2, 451);
 
             cnv_normal.Children.Add(cso1);
@@ -164,7 +172,7 @@ namespace FlappyBird
         {
             timer.Stop();
             csoTimer.Stop();
-            Canvas.SetTop(bird, y);
+            //Canvas.SetTop(bird, y);
             Thread.Sleep(1000);
             speed = -4.5;
             Canvas.SetTop(bird, -100);

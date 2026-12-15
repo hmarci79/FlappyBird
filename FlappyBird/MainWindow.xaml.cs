@@ -26,6 +26,7 @@ namespace FlappyBird
         private int csoTick = 101;
         private Dictionary<Rectangle,Rectangle> csovek = new Dictionary<Rectangle, Rectangle>();
         private int score = 0;
+        private int highscore = 0;
 
         public MainWindow()
         {
@@ -185,6 +186,13 @@ namespace FlappyBird
 
         private void GameOver(double y)
         {
+            if (score > highscore)
+            {
+                highscore = score;
+            }
+            score = 0;
+            tb_score.Text = "Score: 0";
+            tb_highscore.Text = "Highscore: " + highscore;
             CsoTorlo();
             timer.Stop();
             csoTimer.Stop();

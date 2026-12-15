@@ -25,6 +25,7 @@ namespace FlappyBird
         private double speed = -4.5;
         private int csoTick = 101;
         private Dictionary<Rectangle,Rectangle> csovek = new Dictionary<Rectangle, Rectangle>();
+        private int score = 0;
 
         public MainWindow()
         {
@@ -95,6 +96,7 @@ namespace FlappyBird
                     {
                         cnv_normal.Children.Remove(item.Key);
                         cnv_normal.Children.Remove(item.Value);
+                        csovek.Remove(item.Key);
                     }
                     else
                     {
@@ -108,6 +110,11 @@ namespace FlappyBird
                     if (birdRect.IntersectsWith(cso1Rect) || birdRect.IntersectsWith(cso2Rect))
                     {
                         GameOver(Canvas.GetTop(bird));
+                    }
+                    else if (Canvas.GetRight(item.Key) < Canvas.GetRight(bird) + 50)
+                    {
+                        score++;
+                        tb_score.Text = "Score: " + score;
                     }
                 }
             }
@@ -148,6 +155,17 @@ namespace FlappyBird
             csovek.Add(cso1, cso2);
         }
 
+        private void CsoTorlo()
+        {
+            foreach (var item in csovek)
+            {
+                cnv_normal.Children.Remove(item.Key);
+                cnv_normal.Children.Remove(item.Value);
+                csovek.Remove(item.Key);
+            }
+            csovek.Clear();
+        }
+
         private void JumpReset()
         {
             speed = -4.5;
@@ -170,6 +188,7 @@ namespace FlappyBird
 
         private void GameOver(double y)
         {
+            CsoTorlo();
             timer.Stop();
             csoTimer.Stop();
             //Canvas.SetTop(bird, y);

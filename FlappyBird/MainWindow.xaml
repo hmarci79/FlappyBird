@@ -22,6 +22,7 @@
                     <ImageBrush ImageSource="/madar.png" Stretch="Fill"/>
                 </Ellipse.Fill>
             </Ellipse>
+            <TextBlock x:Name="tb_score" Text="Score: 0" FontSize="20" Canvas.Left="10" Canvas.Top="10"/>
         </Canvas>
     </Grid>
 </Window>

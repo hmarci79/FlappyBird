@@ -17,8 +17,11 @@
         </Canvas>
         <Canvas x:Name="cnv_normal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden">
             <Image Source="/bg.jpg" Stretch="Uniform" x:Name="bg" Height="500" Width="850" Canvas.Left="-425" Canvas.Top="-225"/>
-            <Image Source="/madar.png" Stretch="Uniform" x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100"/>
+            <Ellipse x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="/madar.png" Stretch="Fill"/>
+                </Ellipse.Fill>
+            </Ellipse>
         </Canvas>
-        <Canvas x:Name="cnv_cso" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden"/>
     </Grid>
 </Window>

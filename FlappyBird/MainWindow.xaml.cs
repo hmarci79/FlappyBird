@@ -24,6 +24,7 @@ namespace FlappyBird
         private bool space = false;
         private double speed = -4.5;
         private int csoTick = 101;
+        private Dictionary<Rectangle,Rectangle> csovek = new Dictionary<Rectangle, Rectangle>();
 
         public MainWindow()
         {
@@ -40,8 +41,6 @@ namespace FlappyBird
         {
             cnv_menu.Visibility = Visibility.Hidden;
             cnv_normal.Visibility = Visibility.Visible;
-            cnv_cso.Visibility = Visibility.Visible;
-            cnv_cso.Focus();
             timer.Start();
             csoTimer.Start();
         }
@@ -89,13 +88,18 @@ namespace FlappyBird
             else
             {
                 csoTick++;
-                foreach (var item in cnv_cso.Children)
+                foreach (var item in csovek)
                 {
-                    double x = Canvas.GetLeft((UIElement)item);
-                    Canvas.SetLeft((UIElement)item, x - 5);
-                    if (x <= -150)
+                    double x = Canvas.GetLeft(item.Key);
+                    if (x <= -450)
                     {
-                        cnv_cso.Children.Remove((UIElement)item);
+                        cnv_normal.Children.Remove(item.Key);
+                        cnv_normal.Children.Remove(item.Value);
+                    }
+                    else
+                    {
+                        Canvas.SetLeft(item.Key, x - 5);
+                        Canvas.SetLeft(item.Value, x - 5);
                     }
                 }
             }
@@ -108,7 +112,7 @@ namespace FlappyBird
             cso1.Fill = new ImageBrush()
             {
                 ImageSource = new BitmapImage(
-                    new Uri(@"C:\Users\HecksMárton\source\repos\FlappyBird\FlappyBird\cso.png")
+                    new Uri("pack://application:,,,/cso.png", UriKind.Absolute)
                     ),
                 Stretch = Stretch.Fill
             };
@@ -116,7 +120,24 @@ namespace FlappyBird
             cso1.Width = 75;
             Canvas.SetTop(cso1, y);
             Canvas.SetLeft(cso1, 450);
-            cnv_cso.Children.Add(cso1);
+
+            Rectangle cso2 = new Rectangle();
+            cso2.Fill = new ImageBrush()
+            {
+                ImageSource = new BitmapImage(
+                    new Uri("pack://application:,,,/cso.png", UriKind.Absolute)
+                    ),
+                Stretch = Stretch.Fill
+            };
+            cso2.Height = 400;
+            cso2.Width = 75;
+            cso2.LayoutTransform = new RotateTransform(180);
+            Canvas.SetTop(cso2, y-500);
+            Canvas.SetLeft(cso2, 451);
+
+            cnv_normal.Children.Add(cso1);
+            cnv_normal.Children.Add(cso2);
+            csovek.Add(cso1, cso2);
         }
 
         private void JumpReset()
@@ -148,7 +169,6 @@ namespace FlappyBird
             speed = -4.5;
             Canvas.SetTop(bird, -100);
             cnv_normal.Visibility = Visibility.Hidden;
-            cnv_cso.Visibility = Visibility.Hidden;
             cnv_menu.Visibility = Visibility.Visible;
         }
     }

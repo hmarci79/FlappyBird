@@ -94,6 +94,8 @@ namespace FlappyBird
                     double x = Canvas.GetLeft(item.Key);
                     if (x <= -450)
                     {
+                        score++;
+                        tb_score.Text = "Score: " + score;
                         cnv_normal.Children.Remove(item.Key);
                         cnv_normal.Children.Remove(item.Value);
                         csovek.Remove(item.Key);
@@ -110,11 +112,6 @@ namespace FlappyBird
                     if (birdRect.IntersectsWith(cso1Rect) || birdRect.IntersectsWith(cso2Rect))
                     {
                         GameOver(Canvas.GetTop(bird));
-                    }
-                    else if (Canvas.GetRight(item.Key) < Canvas.GetRight(bird) + 50)
-                    {
-                        score++;
-                        tb_score.Text = "Score: " + score;
                     }
                 }
             }

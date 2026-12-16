@@ -24,9 +24,10 @@ namespace FlappyBird
         private DispatcherTimer esoTimer;
         private DispatcherTimer kodTimer;
         private bool space = false;
-        double szorzo = 1;
         private double speed = -4.5;
         private int csoTick = 21;
+        private int csoTickTick = 0;
+        private int csoTav = 20;
         private int esoTick = 0;
         private int esorandom = 0;
         private int kodTick = 0;
@@ -55,13 +56,11 @@ namespace FlappyBird
         }
         private void btn_normal_Click(object sender, RoutedEventArgs e)
         {
-            szorzo = 1;
             speed = -4.25;
             Normal();
         }
         private void btn_esos_Click(object sender, RoutedEventArgs e)
         {
-            szorzo = 0.5;
             speed = -4;
             esoTimer = new DispatcherTimer();
             esoTimer.Interval = TimeSpan.FromMilliseconds(100);
@@ -71,7 +70,6 @@ namespace FlappyBird
         }
         private void btn_kod_Click(object sender, RoutedEventArgs e)
         {
-            szorzo = 1;
             speed = -4.25;
             Normal();
             kod.Visibility = Visibility.Visible;
@@ -90,12 +88,12 @@ namespace FlappyBird
                 {
                     if (speed < 0)
                     {
-                        Canvas.SetTop(bird, y - ((speed * szorzo) * (speed * szorzo)));
+                        Canvas.SetTop(bird, y - (speed * speed));
                         speed += 0.5;
                     }
                     else
                     {
-                        Canvas.SetTop(bird, y + ((speed * szorzo) * (speed * szorzo)));
+                        Canvas.SetTop(bird, y + (speed * speed));
                         speed += 0.3;
                     }
                 }
@@ -131,7 +129,14 @@ namespace FlappyBird
             {
                 CsoCsinalo();
                 csoTick = 0;
-
+                if (csoTickTick >= 5)
+                {
+                    if (csoTav >= 10)
+                    {
+                        csoTav--;
+                    }
+                }
+                csoTickTick++;
             }
             else
             {

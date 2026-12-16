@@ -173,7 +173,7 @@ namespace FlappyBird
 
         private void CsoCsinalo()
         {
-            int y = new Random().Next(-100, 180);
+            int y = new Random().Next(-80, 180);
             Rectangle cso1 = new Rectangle();
             cso1.Fill = csoBrush;
             cso1.Height = 400;

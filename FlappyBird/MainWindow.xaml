@@ -12,7 +12,7 @@
     <Grid>
         <Canvas x:Name="cnv_menu" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Button Content="Normál" x:Name="btn_normal" Height="50" Width="150" Canvas.Left="-325" Canvas.Top="-25" Click="btn_normal_Click"/>
-            <Button Content="Esős" x:Name="btn_esos" Height="50" Width="150" Canvas.Left="-75" Canvas.Top="-25"/>
+            <Button Content="Esős" x:Name="btn_esos" Height="50" Width="150" Canvas.Left="-75" Canvas.Top="-25" Click="btn_esos_Click"/>
             <Button Content="Ködös" x:Name="btn_kod" Height="50" Width="150" Canvas.Left="175" Canvas.Top="-25"/>
             <TextBlock x:Name="tb_highscore" Text="Highscore: 0" FontSize="20" Canvas.Left="-55" Canvas.Top="-175" HorizontalAlignment="Center" VerticalAlignment="Top"/>
         </Canvas>

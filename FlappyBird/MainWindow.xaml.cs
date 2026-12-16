@@ -21,10 +21,15 @@ namespace FlappyBird
     {
         private DispatcherTimer timer;
         private DispatcherTimer csoTimer;
+        private DispatcherTimer esoTimer;
         private bool space = false;
+        double szorzo = 1;
         private double speed = -4.5;
         private int csoTick = 101;
+        private int esoTick = 0;
+        private int esorandom = 0;
         private Dictionary<Rectangle,Rectangle> csovek = new Dictionary<Rectangle, Rectangle>();
+        private List<Rectangle> esok = new List<Rectangle>();
         private int score = 0;
         private int highscore = 0;
 
@@ -50,7 +55,6 @@ namespace FlappyBird
         private void Timer_Tick(object sender, EventArgs e)
         {
             double y = Canvas.GetTop(bird);
-            double szorzo = 1;
             if (y < 160 && y > -220)
             {
                 if (!space)
@@ -173,6 +177,8 @@ namespace FlappyBird
 
         private void btn_normal_Click(object sender, RoutedEventArgs e)
         {
+            szorzo = 1;
+            speed = -4.5;
             Normal();
         }
 
@@ -202,6 +208,58 @@ namespace FlappyBird
             Canvas.SetTop(bird, -100);
             cnv_normal.Visibility = Visibility.Hidden;
             cnv_menu.Visibility = Visibility.Visible;
+        }
+
+        private void btn_esos_Click(object sender, RoutedEventArgs e)
+        {
+            szorzo = 0.5;
+            speed = -4;
+            esoTimer = new DispatcherTimer();
+            esoTimer.Interval = TimeSpan.FromMilliseconds(50);
+            esoTimer.Tick += EsoTimer_Tick;
+            esoTimer.Start();
+            Normal();
+        }
+
+        private void EsoCsinalo()
+        {
+            int x = new Random().Next(-400, 400);
+            Rectangle eso = new Rectangle();
+            eso.Fill = new ImageBrush()
+            {
+                ImageSource = new BitmapImage(
+                    new Uri("pack://application:,,,/eso.png", UriKind.Absolute)
+                    ),
+                Stretch = Stretch.Fill
+            };
+            eso.Height = 20;
+            eso.Width = 20;
+            Canvas.SetTop(eso, -250);
+            Canvas.SetLeft(eso, x);
+            cnv_normal.Children.Add(eso);
+            esok.Add(eso);
+        }
+
+        private void EsoTimer_Tick(object sender, EventArgs e)
+        {
+            Random rnd = new Random();
+            for (int i = 0; i < rnd.Next(1, 4); i++)
+            {
+                EsoCsinalo();
+            }
+            for (int i = 0; i < esok.Count; i++)
+            {
+                if (Canvas.GetTop(esok[i]) > 250)
+                {
+                    cnv_normal.Children.Remove(esok[i]);
+                    esok.RemoveAt(i);
+
+                }
+                else
+                {
+                    Canvas.SetTop(esok[i], Canvas.GetTop(esok[i]) + 50);
+                }
+            }
         }
     }
 }

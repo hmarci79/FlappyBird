@@ -22,12 +22,14 @@ namespace FlappyBird
         private DispatcherTimer timer;
         private DispatcherTimer csoTimer;
         private DispatcherTimer esoTimer;
+        private DispatcherTimer kodTimer;
         private bool space = false;
         double szorzo = 1;
         private double speed = -4.5;
-        private int csoTick = 101;
+        private int csoTick = 21;
         private int esoTick = 0;
         private int esorandom = 0;
+        private int kodTick = 0;
         private Dictionary<Rectangle,Rectangle> csovek = new Dictionary<Rectangle, Rectangle>();
         private List<Rectangle> esok = new List<Rectangle>();
         private int score = 0;
@@ -40,7 +42,7 @@ namespace FlappyBird
             timer.Interval = TimeSpan.FromMilliseconds(20);
             timer.Tick += Timer_Tick;
             csoTimer = new DispatcherTimer();
-            csoTimer.Interval = TimeSpan.FromMilliseconds(20);
+            csoTimer.Interval = TimeSpan.FromMilliseconds(100);
             csoTimer.Tick += CsoTimer_Tick;
         }
 
@@ -85,7 +87,7 @@ namespace FlappyBird
 
         private void CsoTimer_Tick(object sender, EventArgs e)
         {
-            if (csoTick >= 100)
+            if (csoTick >= 20)
             {
                 CsoCsinalo();
                 csoTick = 0;
@@ -107,8 +109,8 @@ namespace FlappyBird
                     }
                     else
                     {
-                        Canvas.SetLeft(item.Key, x - 5);
-                        Canvas.SetLeft(item.Value, x - 5);
+                        Canvas.SetLeft(item.Key, x - 25);
+                        Canvas.SetLeft(item.Value, x - 25);
                     }
                     Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width, bird.Height);
                     Rect cso1Rect = new Rect(Canvas.GetLeft(item.Key), Canvas.GetTop(item.Key), item.Key.Width, item.Key.Height);
@@ -178,7 +180,7 @@ namespace FlappyBird
         private void btn_normal_Click(object sender, RoutedEventArgs e)
         {
             szorzo = 1;
-            speed = -4.5;
+            speed = -4.25;
             Normal();
         }
 
@@ -208,6 +210,7 @@ namespace FlappyBird
             Canvas.SetTop(bird, -100);
             cnv_normal.Visibility = Visibility.Hidden;
             cnv_menu.Visibility = Visibility.Visible;
+            kod.Visibility = Visibility.Hidden;
         }
 
         private void btn_esos_Click(object sender, RoutedEventArgs e)
@@ -215,7 +218,7 @@ namespace FlappyBird
             szorzo = 0.5;
             speed = -4;
             esoTimer = new DispatcherTimer();
-            esoTimer.Interval = TimeSpan.FromMilliseconds(50);
+            esoTimer.Interval = TimeSpan.FromMilliseconds(100);
             esoTimer.Tick += EsoTimer_Tick;
             esoTimer.Start();
             Normal();
@@ -260,6 +263,40 @@ namespace FlappyBird
                     Canvas.SetTop(esok[i], Canvas.GetTop(esok[i]) + 50);
                 }
             }
+        }
+
+        private void btn_kod_Click(object sender, RoutedEventArgs e)
+        {
+            szorzo = 1;
+            speed = -4.25;
+            Normal();
+            kod.Visibility = Visibility.Visible;
+            kodTimer = new DispatcherTimer();
+            kodTimer.Interval = TimeSpan.FromMilliseconds(500);
+            kodTimer.Tick += KodTimer_Tick;
+            kodTimer.Start();
+        }
+
+        private void KodTimer_Tick(object sender, EventArgs e)
+        {
+            if (kodTick == 0)
+            {
+                Canvas.SetLeft(kod, Canvas.GetLeft(kod) + 25);
+            }
+            else if (kodTick == 1)
+            {
+                Canvas.SetTop(kod, Canvas.GetTop(kod) + 25);
+            }
+            else if (kodTick == 2)
+            {
+                Canvas.SetLeft(kod, Canvas.GetLeft(kod) - 25);
+            }
+            else if (kodTick == 3)
+            {
+                Canvas.SetTop(kod, Canvas.GetTop(kod) - 25);
+                kodTick = -1;
+            }
+            kodTick++;
         }
     }
 }

@@ -12,6 +12,7 @@
     <None Remove="bg.jpg" />
     <None Remove="cso.png" />
     <None Remove="eso.png" />
+    <None Remove="kod.png" />
     <None Remove="madar.png" />
     <None Remove="madar.webp" />
   </ItemGroup>
@@ -24,6 +25,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="eso.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="kod.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="madar.png">

@@ -13,7 +13,7 @@
         <Canvas x:Name="cnv_menu" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Button Content="Normál" x:Name="btn_normal" Height="50" Width="150" Canvas.Left="-325" Canvas.Top="-25" Click="btn_normal_Click"/>
             <Button Content="Esős" x:Name="btn_esos" Height="50" Width="150" Canvas.Left="-75" Canvas.Top="-25" Click="btn_esos_Click"/>
-            <Button Content="Ködös" x:Name="btn_kod" Height="50" Width="150" Canvas.Left="175" Canvas.Top="-25"/>
+            <Button Content="Ködös" x:Name="btn_kod" Height="50" Width="150" Canvas.Left="175" Canvas.Top="-25" Click="btn_kod_Click"/>
             <TextBlock x:Name="tb_highscore" Text="Highscore: 0" FontSize="20" Canvas.Left="-55" Canvas.Top="-175" HorizontalAlignment="Center" VerticalAlignment="Top"/>
         </Canvas>
         <Canvas x:Name="cnv_normal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden">
@@ -23,7 +23,12 @@
                     <ImageBrush ImageSource="/madar.png" Stretch="Fill"/>
                 </Rectangle.Fill>
             </Rectangle>
-            <TextBlock x:Name="tb_score" Text="Score: 0" FontSize="20" Canvas.Left="-55" Canvas.Top="-175" Canvas.ZIndex="1"/>
+            <TextBlock x:Name="tb_score" Text="Score: 0" FontSize="20" Canvas.Left="-55" Canvas.Top="-175" Canvas.ZIndex="2"/>
+            <Rectangle x:Name="kod" Height="700" Width="1100" Canvas.Left="-100" Canvas.Top="-350" Canvas.ZIndex="1" Visibility="Hidden">
+                <Rectangle.Fill>
+                    <ImageBrush ImageSource="/kod.png" Stretch="Fill"/>
+                </Rectangle.Fill>
+            </Rectangle>
         </Canvas>
     </Grid>
 </Window>

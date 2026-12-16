@@ -136,6 +136,7 @@ namespace FlappyBird
                     if (csoTav >= 10)
                     {
                         csoTav--;
+                        csoTickTick = 0;
                     }
                 }
                 csoTickTick++;

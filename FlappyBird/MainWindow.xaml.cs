@@ -35,6 +35,8 @@ namespace FlappyBird
         private List<Rectangle> esok = new List<Rectangle>();
         private int score = 0;
         private int highscore = 0;
+        private ImageBrush csoBrush = new ImageBrush(new  BitmapImage(new Uri("pack://application:,,,/cso.png", UriKind.Absolute)));
+        private ImageBrush esoBrush = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/eso.png", UriKind.Absolute)));
 
         public MainWindow()
         {
@@ -173,26 +175,14 @@ namespace FlappyBird
         {
             int y = new Random().Next(-100, 180);
             Rectangle cso1 = new Rectangle();
-            cso1.Fill = new ImageBrush()
-            {
-                ImageSource = new BitmapImage(
-                    new Uri("pack://application:,,,/cso.png", UriKind.Absolute)
-                    ),
-                Stretch = Stretch.Fill
-            };
+            cso1.Fill = csoBrush;
             cso1.Height = 400;
             cso1.Width = 75;
             Canvas.SetTop(cso1, y);
             Canvas.SetLeft(cso1, 450);
 
             Rectangle cso2 = new Rectangle();
-            cso2.Fill = new ImageBrush()
-            {
-                ImageSource = new BitmapImage(
-                    new Uri("pack://application:,,,/cso.png", UriKind.Absolute)
-                    ),
-                Stretch = Stretch.Fill
-            };
+            cso2.Fill = csoBrush;
             cso2.Height = 400;
             cso2.Width = 75;
             cso2.LayoutTransform = new RotateTransform(180);
@@ -264,13 +254,7 @@ namespace FlappyBird
         {
             int x = new Random().Next(-400, 400);
             Rectangle eso = new Rectangle();
-            eso.Fill = new ImageBrush()
-            {
-                ImageSource = new BitmapImage(
-                    new Uri("pack://application:,,,/eso.png", UriKind.Absolute)
-                    ),
-                Stretch = Stretch.Fill
-            };
+            eso.Fill = esoBrush;
             eso.Height = 20;
             eso.Width = 20;
             Canvas.SetTop(eso, -250);

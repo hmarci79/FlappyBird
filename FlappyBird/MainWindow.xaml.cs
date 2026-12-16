@@ -186,7 +186,7 @@ namespace FlappyBird
             cso2.Height = 400;
             cso2.Width = 75;
             cso2.LayoutTransform = new RotateTransform(180);
-            Canvas.SetTop(cso2, y-550);
+            Canvas.SetTop(cso2, y-600);
             Canvas.SetLeft(cso2, 451);
 
             cnv_normal.Children.Add(cso1);

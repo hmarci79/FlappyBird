@@ -279,6 +279,14 @@ namespace FlappyBird
             esok.Add(eso);
         }
 
+        private void EsoTorlo()
+        {
+            foreach (var item in esok)
+            {
+                cnv_normal.Children.Remove(item);
+            }
+            esok = new List<Rectangle>();
+        }
 
         private void GameOver(double y)
         {
@@ -290,10 +298,11 @@ namespace FlappyBird
             tb_score.Text = "Score: 0";
             tb_highscore.Text = "Highscore: " + highscore;
             CsoTorlo();
+            EsoTorlo();
             timer.Stop();
             csoTimer.Stop();
-            esoTimer.Stop();
-            kodTimer.Stop();
+            esoTimer?.Stop();
+            kodTimer?.Stop();
             //Canvas.SetTop(bird, y);
             Thread.Sleep(1000);
             speed = -4.5;

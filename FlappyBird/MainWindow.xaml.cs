@@ -292,6 +292,8 @@ namespace FlappyBird
             CsoTorlo();
             timer.Stop();
             csoTimer.Stop();
+            esoTimer.Stop();
+            kodTimer.Stop();
             //Canvas.SetTop(bird, y);
             Thread.Sleep(1000);
             speed = -4.5;

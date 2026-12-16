@@ -53,6 +53,33 @@ namespace FlappyBird
             timer.Start();
             csoTimer.Start();
         }
+        private void btn_normal_Click(object sender, RoutedEventArgs e)
+        {
+            szorzo = 1;
+            speed = -4.25;
+            Normal();
+        }
+        private void btn_esos_Click(object sender, RoutedEventArgs e)
+        {
+            szorzo = 0.5;
+            speed = -4;
+            esoTimer = new DispatcherTimer();
+            esoTimer.Interval = TimeSpan.FromMilliseconds(100);
+            esoTimer.Tick += EsoTimer_Tick;
+            esoTimer.Start();
+            Normal();
+        }
+        private void btn_kod_Click(object sender, RoutedEventArgs e)
+        {
+            szorzo = 1;
+            speed = -4.25;
+            Normal();
+            kod.Visibility = Visibility.Visible;
+            kodTimer = new DispatcherTimer();
+            kodTimer.Interval = TimeSpan.FromMilliseconds(500);
+            kodTimer.Tick += KodTimer_Tick;
+            kodTimer.Start();
+        }
 
         private void Timer_Tick(object sender, EventArgs e)
         {
@@ -82,6 +109,19 @@ namespace FlappyBird
             {
                 timer.Stop();
                 GameOver(y);
+            }
+        }
+        private void JumpReset()
+        {
+            speed = -4.5;
+            space = false;
+            timer.Start();
+        }
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Space)
+            {
+                space = true;
             }
         }
 
@@ -170,79 +210,6 @@ namespace FlappyBird
             csovek.Clear();
         }
 
-        private void JumpReset()
-        {
-            speed = -4.5;
-            space = false;
-            timer.Start();
-        }
-
-        private void btn_normal_Click(object sender, RoutedEventArgs e)
-        {
-            szorzo = 1;
-            speed = -4.25;
-            Normal();
-        }
-
-        private void Window_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Space)
-            {
-                space = true;
-            }
-        }
-
-        private void GameOver(double y)
-        {
-            if (score > highscore)
-            {
-                highscore = score;
-            }
-            score = 0;
-            tb_score.Text = "Score: 0";
-            tb_highscore.Text = "Highscore: " + highscore;
-            CsoTorlo();
-            timer.Stop();
-            csoTimer.Stop();
-            //Canvas.SetTop(bird, y);
-            Thread.Sleep(1000);
-            speed = -4.5;
-            Canvas.SetTop(bird, -100);
-            cnv_normal.Visibility = Visibility.Hidden;
-            cnv_menu.Visibility = Visibility.Visible;
-            kod.Visibility = Visibility.Hidden;
-        }
-
-        private void btn_esos_Click(object sender, RoutedEventArgs e)
-        {
-            szorzo = 0.5;
-            speed = -4;
-            esoTimer = new DispatcherTimer();
-            esoTimer.Interval = TimeSpan.FromMilliseconds(100);
-            esoTimer.Tick += EsoTimer_Tick;
-            esoTimer.Start();
-            Normal();
-        }
-
-        private void EsoCsinalo()
-        {
-            int x = new Random().Next(-400, 400);
-            Rectangle eso = new Rectangle();
-            eso.Fill = new ImageBrush()
-            {
-                ImageSource = new BitmapImage(
-                    new Uri("pack://application:,,,/eso.png", UriKind.Absolute)
-                    ),
-                Stretch = Stretch.Fill
-            };
-            eso.Height = 20;
-            eso.Width = 20;
-            Canvas.SetTop(eso, -250);
-            Canvas.SetLeft(eso, x);
-            cnv_normal.Children.Add(eso);
-            esok.Add(eso);
-        }
-
         private void EsoTimer_Tick(object sender, EventArgs e)
         {
             Random rnd = new Random();
@@ -265,17 +232,6 @@ namespace FlappyBird
             }
         }
 
-        private void btn_kod_Click(object sender, RoutedEventArgs e)
-        {
-            szorzo = 1;
-            speed = -4.25;
-            Normal();
-            kod.Visibility = Visibility.Visible;
-            kodTimer = new DispatcherTimer();
-            kodTimer.Interval = TimeSpan.FromMilliseconds(500);
-            kodTimer.Tick += KodTimer_Tick;
-            kodTimer.Start();
-        }
 
         private void KodTimer_Tick(object sender, EventArgs e)
         {
@@ -297,6 +253,47 @@ namespace FlappyBird
                 kodTick = -1;
             }
             kodTick++;
+        }
+
+        private void EsoCsinalo()
+        {
+            int x = new Random().Next(-400, 400);
+            Rectangle eso = new Rectangle();
+            eso.Fill = new ImageBrush()
+            {
+                ImageSource = new BitmapImage(
+                    new Uri("pack://application:,,,/eso.png", UriKind.Absolute)
+                    ),
+                Stretch = Stretch.Fill
+            };
+            eso.Height = 20;
+            eso.Width = 20;
+            Canvas.SetTop(eso, -250);
+            Canvas.SetLeft(eso, x);
+            cnv_normal.Children.Add(eso);
+            esok.Add(eso);
+        }
+
+
+        private void GameOver(double y)
+        {
+            if (score > highscore)
+            {
+                highscore = score;
+            }
+            score = 0;
+            tb_score.Text = "Score: 0";
+            tb_highscore.Text = "Highscore: " + highscore;
+            CsoTorlo();
+            timer.Stop();
+            csoTimer.Stop();
+            //Canvas.SetTop(bird, y);
+            Thread.Sleep(1000);
+            speed = -4.5;
+            Canvas.SetTop(bird, -100);
+            cnv_normal.Visibility = Visibility.Hidden;
+            cnv_menu.Visibility = Visibility.Visible;
+            kod.Visibility = Visibility.Hidden;
         }
     }
 }

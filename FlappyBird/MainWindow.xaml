@@ -18,11 +18,11 @@
         </Canvas>
         <Canvas x:Name="cnv_normal" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Hidden">
             <Image Source="/bg.jpg" Stretch="Uniform" x:Name="bg" Height="500" Width="850" Canvas.Left="-425" Canvas.Top="-225"/>
-            <Ellipse x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100">
-                <Ellipse.Fill>
+            <Rectangle x:Name="bird" Height="50" Width="50" Canvas.Left="-325" Canvas.Top="-100">
+                <Rectangle.Fill>
                     <ImageBrush ImageSource="/madar.png" Stretch="Fill"/>
-                </Ellipse.Fill>
-            </Ellipse>
+                </Rectangle.Fill>
+            </Rectangle>
             <TextBlock x:Name="tb_score" Text="Score: 0" FontSize="20" Canvas.Left="-55" Canvas.Top="-175" Canvas.ZIndex="1"/>
         </Canvas>
     </Grid>

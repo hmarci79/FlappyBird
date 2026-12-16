@@ -154,8 +154,8 @@ namespace FlappyBird
                     }
                     else
                     {
-                        Canvas.SetLeft(item.Key, x - 25);
-                        Canvas.SetLeft(item.Value, x - 25);
+                        Canvas.SetLeft(item.Key, x - 20);
+                        Canvas.SetLeft(item.Value, x - 20);
                     }
                     Rect birdRect = new Rect(Canvas.GetLeft(bird), Canvas.GetTop(bird), bird.Width, bird.Height);
                     Rect cso1Rect = new Rect(Canvas.GetLeft(item.Key), Canvas.GetTop(item.Key), item.Key.Width, item.Key.Height);
